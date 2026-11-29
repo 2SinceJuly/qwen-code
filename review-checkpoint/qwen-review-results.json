@@ -2,11 +2,12 @@
   "repository": "QwenLM/qwen-code",
   "author": "2SinceJuly",
   "auditDateUTC": "2026-11-29",
-  "status": "Work in progress: runtime unavailable; PR #16891 new contract finding being prepared.",
+  "status": "Audit and authorized review replies completed; two code repairs are checkpointed, not applied to the original PR branches. Verification/publication remains blocked by unavailable execution and failed large-file uploads.",
   "openAudit": {
     "prCount": 40,
     "reviewThreadCount": 526,
     "unresolvedCount": 6,
+    "allUnresolvedHaveAuthorReply": true,
     "prs": [
       {
         "number": 17155,
@@ -27,9 +28,9 @@
             "path": "packages/managed-agent-server/contracts/src/main/java/com/alibaba/qwen/code/managedagent/model/ApiModels.java",
             "head": "028b568fc6cabbc0eba6a629a8fdd3cacffaacaf",
             "commentId": 4730870465,
-            "lastCommentId": 4730870465,
-            "lastAuthor": "qwen-code-review-bot",
-            "lastBody": "**[Critical]** R25-1: [fails-closed] [regression] The management request pin is lowered to 2^53-2 here, but the published `ManagedMcpServerPin.serverRevision` maximum is still 2^53-1 — so the canonical contract blesses a command body this build now answers 400 for, which is exactly the divergence #16886 reports.\n\nA client generated from, or a gateway validating against, `managed-agent-public-api.o"
+            "lastCommentId": 4731837567,
+            "lastAuthor": "2SinceJuly",
+            "lastBody": "Confirmed on `028b568fc6`: the Java request pin uses `ManagedSessionStoreModels.MAX_SAFE_COUNTER` (9007199254740990), while the shared OpenAPI request pin still permits 9007199254740991. An independent source/numeric-bound probe reproduced the disagreement for both the public command and WebShell submit schemas; this was not a Java or HTTP execution.\n\nThe prepared correction changes only that requ"
           }
         ]
       },
@@ -274,18 +275,60 @@
     "mergedPRsDelegated": [
       {
         "number": 17048,
-        "threads": 2,
-        "owner": "root"
+        "threadCount": 9,
+        "unresolved": [],
+        "owner": "root",
+        "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent."
       },
       {
         "number": 15836,
-        "threads": 5,
-        "owner": "other_reviews"
+        "threadCount": 5,
+        "unresolved": [
+          {
+            "id": "PRRT_kwDOPB-92c60vztV",
+            "path": "packages/cli/src/acp-integration/session/Session.ts",
+            "commentId": 4499101402,
+            "lastCommentId": 4731597361,
+            "lastAuthor": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60vzta",
+            "path": "packages/cli/src/acp-integration/session/Session.ts",
+            "commentId": 4499101408,
+            "lastCommentId": 4731598091,
+            "lastAuthor": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60vzte",
+            "path": "packages/core/src/core/coreToolScheduler.test.ts",
+            "commentId": 4499101411,
+            "lastCommentId": 4731598835,
+            "lastAuthor": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60vztq",
+            "path": "packages/core/src/tools/shell.ts",
+            "commentId": 4499101430,
+            "lastCommentId": 4731596608,
+            "lastAuthor": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60vztt",
+            "path": "packages/core/src/tools/workflow/workflow.ts",
+            "commentId": 4499101433,
+            "lastCommentId": 4731599664,
+            "lastAuthor": "2SinceJuly"
+          }
+        ],
+        "owner": "other_reviews",
+        "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent."
       },
       {
         "number": 15701,
-        "threads": 1,
-        "owner": "root"
+        "threadCount": 9,
+        "unresolved": [],
+        "owner": "root",
+        "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent."
       }
     ],
     "prs": [
@@ -864,7 +907,10 @@
         ],
         "note": "The finalResolved list includes earlier resolutions and is not a per-task action list."
       }
-    ]
+    ],
+    "finalRelevantPrCount": 8,
+    "finalReviewThreadCount": 125,
+    "finalUnresolvedCount": 7
   },
   "mcpRepair": {
     "pr": 16574,
@@ -937,19 +983,63 @@
     {
       "pr": 16528,
       "thread": "PRRT_kwDOPB-92c63l3Ew",
-      "status": "Unresolved; existing author reply explicitly awaits durable interruption-cause and daemon contract agreement. No duplicate reply."
+      "status": "Unresolved; existing author reply explicitly awaits durable interruption-cause and daemon contract agreement. No duplicate reply.",
+      "replyUrl": "https://github.com/QwenLM/qwen-code/pull/16528#discussion_r4729405279"
     },
     {
       "pr": 16891,
       "oldThread": "PRRT_kwDOPB-92c69Kq91",
       "oldStatus": "Resolved by qwen-code-review-bot during this task, not by this agent.",
       "newThread": "PRRT_kwDOPB-92c69M5HE",
-      "newStatus": "New request-schema bound mismatch detected on final scan; investigation in progress."
+      "newStatus": "New request-schema mismatch independently reproduced, repair/test checkpointed, and original thread replied. Remains unresolved pending validated publication."
     }
   ],
   "limitations": [
     "Local execution environment became unavailable. Scratch audit files and logs cannot currently be accessed.",
     "This report is preserved alongside the GitHub-backed checkpoint; local file paths are not presented as available artifacts.",
-    "42 obsolete resolutions are discussion cleanup for withdrawn/superseded changes, not 42 new upstream code fixes."
-  ]
+    "42 obsolete resolutions are discussion cleanup for withdrawn/superseded changes, not 42 new upstream code fixes.",
+    "No usable execution environment remained after a final read-only availability probe; this is an execution/connectivity failure, not a missing user authorization or automatic approval rejection."
+  ],
+  "auditCompletedAtUTC": "2026-11-29 14:46:51 UTC",
+  "actionsThisAgent": {
+    "resolvedObsoleteThreads": 42,
+    "resolvedCodeFixThreads": 0,
+    "newReviewReplies": 5,
+    "originalPrBranchesUpdated": 0,
+    "checkpointBranchesCreated": 2
+  },
+  "newContractRepair": {
+    "pr": 16891,
+    "thread": "PRRT_kwDOPB-92c69M5HE",
+    "originalComment": 4730870465,
+    "reply": 4731837567,
+    "replyUrl": "https://github.com/QwenLM/qwen-code/pull/16891#discussion_r4731837567",
+    "resolved": false,
+    "originalHead": "028b568fc6cabbc0eba6a629a8fdd3cacffaacaf",
+    "originalBranchUnchanged": true,
+    "checkpointBranch": "fix/16891-review-checkpoint-20261129",
+    "checkpointCommit": "4077998ff8386ee8fe7384ecce382a695dbc6f9a",
+    "commitUrl": "https://github.com/2SinceJuly/qwen-code/commit/4077998ff8386ee8fe7384ecce382a695dbc6f9a",
+    "readmeUrl": "https://github.com/2SinceJuly/qwen-code/blob/fix/16891-review-checkpoint-20261129/review-checkpoint/README.md",
+    "testBlob": "2c11cb92778177431651604f23ea208dfe6228d0",
+    "pendingPatch": "review-checkpoint/mcp-request-pin-bound.patch",
+    "pendingPatchBlob": "2b243068afdd8eed7cab6bf93fcc6b5c110ac95b",
+    "pendingPatchExpectedSchemaBlob": "604dc879a3389aad7c5d46d57c5516795aedb58e",
+    "actualSchemaInCheckpointStillOriginal": true,
+    "preparedChange": "Only the ManagedMcpServerPin request schema maximum changes from 9007199254740991 to 9007199254740990. The full Java test adds positive/negative boundary cases for both public and WebShell request schemas.",
+    "validation": {
+      "independentReproduction": "REPRODUCED by fixed-head Java annotation/constant and OpenAPI reads plus a BigInt numeric-bound probe. 990 fits both declared ranges; 991 is admitted only by the schema. Not a Java/HTTP/validator execution.",
+      "candidateStructuralDiff": "The in-memory candidate schema had exactly one changed JSON pointer. Target blob SHA calculation was checked against the original GitHub blob. All response schemas and version 1.126.0 unchanged.",
+      "testStatus": "Added 25-line Java regression, not executed.",
+      "unavailable": [
+        "Maven",
+        "Checkstyle",
+        "ManagedAgentApiContractTest",
+        "SurfaceRegistryGateTest",
+        "WebShell type regeneration",
+        "CI acceptance"
+      ],
+      "uploadFailure": "Both create_blob and alternative Contents update_file timed out on the 813 KB schema. The candidate branch was read afterward and had not advanced; the expected schema blob was absent. Full Java test and exact schema patch were saved in a separate checkpoint."
+    }
+  }
 }
