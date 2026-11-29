@@ -1,0 +1,12 @@
+diff --git a/packages/managed-agent-server/contracts/src/main/resources/openapi/managed-agent-public-api.openapi.json b/packages/managed-agent-server/contracts/src/main/resources/openapi/managed-agent-public-api.openapi.json
+--- a/packages/managed-agent-server/contracts/src/main/resources/openapi/managed-agent-public-api.openapi.json
++++ b/packages/managed-agent-server/contracts/src/main/resources/openapi/managed-agent-public-api.openapi.json
+@@ -18529,7 +18529,7 @@
+           "serverRevision": {
+             "type": "integer",
+             "minimum": 1,
+-            "maximum": 9007199254740991
++            "maximum": 9007199254740990
+           },
+           "definitionDigest": {
+             "type": "string",
