@@ -1,0 +1,28 @@
+diff --git a/packages/cli/src/acp-integration/acpAgent.test.ts b/packages/cli/src/acp-integration/acpAgent.test.ts
+--- a/packages/cli/src/acp-integration/acpAgent.test.ts
++++ b/packages/cli/src/acp-integration/acpAgent.test.ts
+@@ -7897,14 +7897,16 @@
+         serverName: 'docs',
+         action: 'enable',
+       }),
+-    ).resolves.toMatchObject({ ok: true, action: 'enable' });
+-
+-    expect(actionSettings.setValue).toHaveBeenCalledWith(
+-      SettingScope.Workspace,
+-      'mcp.excluded',
+-      [],
+-    );
+-    expect(runtimeExcluded).toEqual(['docs*']);
++    ).rejects.toThrow('Cannot enable');
++
++    expect(actionSettings.setValue).not.toHaveBeenCalled();
++    expect(runtimeExcluded).toEqual(['docs*', 'docs']);
++    expect(
++      mockConfig.getToolRegistry()?.discoverToolsForServer,
++    ).not.toHaveBeenCalled();
++    expect(
++      innerConfig.getToolRegistry()?.discoverToolsForServer,
++    ).not.toHaveBeenCalled();
+ 
+     mockConnectionState.resolve();
+     await agentPromise;
