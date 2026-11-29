@@ -277,7 +277,7 @@
         "number": 17048,
         "threadCount": 9,
         "unresolved": [],
-        "owner": "root",
+        "owner": "other_reviews",
         "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent."
       },
       {
@@ -321,13 +321,21 @@
           }
         ],
         "owner": "other_reviews",
-        "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent."
+        "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent.",
+        "checkpointReportedByOwner": {
+          "branch": "fix/review-cancelled-tool-outcomes",
+          "implementationCommit": "89f32ef99afec71013c81559121d8a7464e6b1e7",
+          "head": "7215cb759a676c2f692620cb2fdd12ee10e4bb28",
+          "readmeUrl": "https://github.com/2SinceJuly/qwen-code/blob/fix/review-cancelled-tool-outcomes/review-checkpoint/README.md",
+          "status": "8 core files committed; ACP source/test retained as an exact unapplied patch. Final verification incomplete. New draft PR creation returned GitHub integration 403.",
+          "note": "Recorded from the responsible agent's final report; refer to its report for the exact validation boundaries."
+        }
       },
       {
         "number": 15701,
         "threadCount": 9,
         "unresolved": [],
-        "owner": "root",
+        "owner": "other_reviews",
         "note": "Final status read by this agent; resolutions and cancellation replies are not attributed to this agent."
       }
     ],
