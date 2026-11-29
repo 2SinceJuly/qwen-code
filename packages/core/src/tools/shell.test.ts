@@ -3016,6 +3016,32 @@ describe('ShellTool', () => {
 
         expectSedSkipped();
         expect(result.llmContent).toContain('Command was cancelled');
+        expect(result.interruptedBeforeCompletion).toBe(true);
+      });
+
+      it('marks a simulated sed edit cancelled while file history is pending', async () => {
+        const controller = new AbortController();
+        let finishTracking!: () => void;
+        mockFileSystemService.readTextFile.mockResolvedValue(sedFile());
+        mockFileHistoryService.trackEdit.mockReturnValue(
+          new Promise<void>((resolve) => {
+            finishTracking = resolve;
+          }),
+        );
+        const invocation = buildSed();
+        await confirmSedEdit(invocation, controller.signal);
+        const execution = invocation.execute(controller.signal);
+        await vi.waitFor(() =>
+          expect(mockFileHistoryService.trackEdit).toHaveBeenCalled(),
+        );
+
+        controller.abort();
+        const result = await execution;
+        finishTracking();
+
+        expect(mockFileSystemService.writeTextFile).not.toHaveBeenCalled();
+        expect(result.llmContent).toContain('Command was cancelled');
+        expect(result.interruptedBeforeCompletion).toBe(true);
       });
 
       it('awaits an in-flight sed write after cancellation starts', async () => {
@@ -3083,6 +3109,7 @@ describe('ShellTool', () => {
           'Command timed out after 5000ms before it could complete.';
         const text = `${message} There was no output before it timed out.`;
         expect(result.llmContent).toBe(text);
+        expect(result.interruptedBeforeCompletion).toBeUndefined();
         expect(shellResultText(result.returnDisplay)).toBe(text);
         expect(result.error).toEqual({
           message,

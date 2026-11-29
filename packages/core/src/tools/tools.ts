@@ -643,7 +643,9 @@ export interface ToolResult {
   /**
    * Set by a producer that knows its own work was cut short but reports that
    * outcome as an ordinary result instead of throwing. The scheduler uses it to
-   * tell the model the call was interrupted rather than completed.
+   * tell the model the call was interrupted rather than completed, but only
+   * when the turn's abort signal is aborted. The marker alone does not change
+   * a live call's execution status.
    */
   interruptedBeforeCompletion?: boolean;
 

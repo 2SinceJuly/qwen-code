@@ -12895,6 +12895,24 @@ describe('CoreToolScheduler telemetry spans', () => {
     const responseText = JSON.stringify(completedCall.response.responseParts);
     expect(responseText).toContain(notice);
     expect(responseText).not.toContain(wrongNotice);
+    expect(responseText).not.toContain('done');
+  });
+
+  it('keeps a returned interruption result when the turn is still active', async () => {
+    const { call } = await runSingleTool({
+      execute: vi.fn().mockResolvedValue({
+        ...textResult('Workflow was cancelled before it could start.'),
+        interruptedBeforeCompletion: true,
+      }),
+    });
+
+    const completedCall = expectSettled(call, 'success', 'success');
+    expect(completedCall.response.responseParts).toHaveLength(1);
+    expect(completedCall.response.responseParts[0].functionResponse).toEqual({
+      id: 'span-call',
+      name: 'mockTool',
+      response: { output: 'Workflow was cancelled before it could start.' },
+    });
   });
 
   it.each<[string, ToolResult | Error, string]>([

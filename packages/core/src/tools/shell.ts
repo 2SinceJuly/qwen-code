@@ -3071,6 +3071,7 @@ export class ShellToolInvocation extends BaseToolInvocation<
     return {
       llmContent: 'Command was cancelled by user before it could complete.',
       returnDisplay: 'Command cancelled by user.',
+      interruptedBeforeCompletion: true,
     };
   }
 

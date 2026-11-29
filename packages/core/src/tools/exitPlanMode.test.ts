@@ -274,6 +274,7 @@ describe('ExitPlanModeTool', () => {
 
     expect(result.error).toBeUndefined();
     expect(result.llmContent).toContain('not approved');
+    expect(result.interruptedBeforeCompletion).toBeUndefined();
     expect(approvalMode).toBe(ApprovalMode.PLAN);
     expect(config.setApprovalMode).not.toHaveBeenCalled();
     expect(config.savePlan).not.toHaveBeenCalled();
@@ -307,6 +308,7 @@ describe('ExitPlanModeTool', () => {
 
     expect(result.error).toBeUndefined();
     expect(result.llmContent).toContain('cancelled');
+    expect(result.interruptedBeforeCompletion).toBe(true);
     expect(approvalMode).toBe(ApprovalMode.PLAN);
     expect(config.setApprovalMode).not.toHaveBeenCalled();
   });
@@ -413,6 +415,7 @@ describe('ExitPlanModeTool', () => {
 
     expect(result.error).toBeUndefined();
     expect(result.llmContent).toContain('stale');
+    expect(result.interruptedBeforeCompletion).toBeUndefined();
     expect(config.setApprovalMode).not.toHaveBeenCalled();
   });
 
@@ -431,7 +434,32 @@ describe('ExitPlanModeTool', () => {
 
     expect(result.error).toBeUndefined();
     expect(result.llmContent).toContain('cancelled');
+    expect(result.interruptedBeforeCompletion).toBe(true);
     expect(config.setApprovalMode).not.toHaveBeenCalled();
+  });
+
+  it('marks pending teammate approval interrupted when the manager rejects on abort', async () => {
+    const controller = new AbortController();
+    const requestPlanApproval = vi.fn(
+      () =>
+        new Promise((_resolve, reject) => {
+          controller.signal.addEventListener(
+            'abort',
+            () => reject(new Error('Plan approval request aborted.')),
+            { once: true },
+          );
+        }),
+    );
+    const execution = runAsTeammate(requestPlanApproval, controller.signal);
+    expect(requestPlanApproval).toHaveBeenCalledOnce();
+    controller.abort();
+    const result = await execution;
+
+    expect(result.interruptedBeforeCompletion).toBe(true);
+    expect(result.error).toBeUndefined();
+    expect(approvalMode).toBe(ApprovalMode.PLAN);
+    expect(config.setApprovalMode).not.toHaveBeenCalled();
+    expect(config.savePlan).not.toHaveBeenCalled();
   });
 
   it('marks a successful leader-approved exit as an approved plan exit', async () => {
