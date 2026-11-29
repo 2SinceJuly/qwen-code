@@ -55,3 +55,15 @@ node dist/cli.js --version
 Confirm that reverting the ACP response-error selection makes the new emitter assertion fail, and removing the scheduler's partial-output guard makes the discarded-output assertion fail. Restore both guards before final validation.
 
 The five original review threads remain unresolved until the follow-up is fully applied, verified, and accepted. This checkpoint is not a claim that the upstream issue is already fixed.
+
+## Submission and review-thread status
+
+No follow-up PR has been created. Opening a draft in QwenLM/qwen-code was rejected with HTTP 403 (`Resource not accessible by integration`). The Browser fallback could not start because the originating connected-browser context was unavailable. Proposed title: `fix: preserve interrupted tool outcomes after cancellation`.
+
+The existing PR description was corrected to document registry-only workflow cancellation with a live caller signal. All five original threads received a factual reply and were reread afterward; all remain unresolved:
+
+- [R1-1: shared ACP notices and unapplied patch](https://github.com/QwenLM/qwen-code/pull/15836#discussion_r4731597361)
+- [R1-2: emitter regression prepared; verification pending](https://github.com/QwenLM/qwen-code/pull/15836#discussion_r4731598091)
+- [R1-3: scheduler discard assertion committed](https://github.com/QwenLM/qwen-code/pull/15836#discussion_r4731598835)
+- [R1-4: producer fixes, independent reproduction, validation limits](https://github.com/QwenLM/qwen-code/pull/15836#discussion_r4731596608)
+- [R1-5: documented signal coupling and corrected PR description](https://github.com/QwenLM/qwen-code/pull/15836#discussion_r4731599664)
