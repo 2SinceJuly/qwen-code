@@ -1,0 +1,955 @@
+{
+  "repository": "QwenLM/qwen-code",
+  "author": "2SinceJuly",
+  "auditDateUTC": "2026-11-29",
+  "status": "Work in progress: runtime unavailable; PR #16891 new contract finding being prepared.",
+  "openAudit": {
+    "prCount": 40,
+    "reviewThreadCount": 526,
+    "unresolvedCount": 6,
+    "prs": [
+      {
+        "number": 17155,
+        "threadCount": 15,
+        "unresolved": []
+      },
+      {
+        "number": 16924,
+        "threadCount": 11,
+        "unresolved": []
+      },
+      {
+        "number": 16891,
+        "threadCount": 20,
+        "unresolved": [
+          {
+            "id": "PRRT_kwDOPB-92c69M5HE",
+            "path": "packages/managed-agent-server/contracts/src/main/java/com/alibaba/qwen/code/managedagent/model/ApiModels.java",
+            "head": "028b568fc6cabbc0eba6a629a8fdd3cacffaacaf",
+            "commentId": 4730870465,
+            "lastCommentId": 4730870465,
+            "lastAuthor": "qwen-code-review-bot",
+            "lastBody": "**[Critical]** R25-1: [fails-closed] [regression] The management request pin is lowered to 2^53-2 here, but the published `ManagedMcpServerPin.serverRevision` maximum is still 2^53-1 — so the canonical contract blesses a command body this build now answers 400 for, which is exactly the divergence #16886 reports.\n\nA client generated from, or a gateway validating against, `managed-agent-public-api.o"
+          }
+        ]
+      },
+      {
+        "number": 16770,
+        "threadCount": 32,
+        "unresolved": []
+      },
+      {
+        "number": 16765,
+        "threadCount": 10,
+        "unresolved": []
+      },
+      {
+        "number": 16703,
+        "threadCount": 12,
+        "unresolved": []
+      },
+      {
+        "number": 16693,
+        "threadCount": 2,
+        "unresolved": []
+      },
+      {
+        "number": 16687,
+        "threadCount": 5,
+        "unresolved": []
+      },
+      {
+        "number": 16686,
+        "threadCount": 9,
+        "unresolved": []
+      },
+      {
+        "number": 16685,
+        "threadCount": 16,
+        "unresolved": []
+      },
+      {
+        "number": 16682,
+        "threadCount": 10,
+        "unresolved": []
+      },
+      {
+        "number": 16681,
+        "threadCount": 54,
+        "unresolved": []
+      },
+      {
+        "number": 16679,
+        "threadCount": 22,
+        "unresolved": []
+      },
+      {
+        "number": 16677,
+        "threadCount": 1,
+        "unresolved": []
+      },
+      {
+        "number": 16676,
+        "threadCount": 2,
+        "unresolved": []
+      },
+      {
+        "number": 16674,
+        "threadCount": 25,
+        "unresolved": []
+      },
+      {
+        "number": 16669,
+        "threadCount": 17,
+        "unresolved": []
+      },
+      {
+        "number": 16664,
+        "threadCount": 15,
+        "unresolved": []
+      },
+      {
+        "number": 16661,
+        "threadCount": 24,
+        "unresolved": []
+      },
+      {
+        "number": 16607,
+        "threadCount": 10,
+        "unresolved": []
+      },
+      {
+        "number": 16598,
+        "threadCount": 8,
+        "unresolved": []
+      },
+      {
+        "number": 16586,
+        "threadCount": 10,
+        "unresolved": []
+      },
+      {
+        "number": 16581,
+        "threadCount": 11,
+        "unresolved": []
+      },
+      {
+        "number": 16578,
+        "threadCount": 11,
+        "unresolved": []
+      },
+      {
+        "number": 16574,
+        "threadCount": 17,
+        "unresolved": [
+          {
+            "id": "PRRT_kwDOPB-92c61nCSt",
+            "path": "packages/cli/src/serve/routes/workspace-mcp-config.ts",
+            "head": "627d63e5cf9418e461db3a740edd3f58399dc11d",
+            "commentId": 4522562077,
+            "lastCommentId": 4731309013,
+            "lastAuthor": "2SinceJuly",
+            "lastBody": "Reproduced this against the current PR head with a real LoadedSettings + Config test: enabling `docs` under `['*']` admitted the unselected sibling. The prepared repair makes all six enable surfaces share one policy: preserve covering globs, refuse with their owning scope, and remove only writable exact-name entries. The original two behavioral regressions went from red to green.\n\nThe repair is pr"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c62KtDA",
+            "path": "packages/cli/src/serve/routes/workspace-mcp-config.ts",
+            "head": "627d63e5cf9418e461db3a740edd3f58399dc11d",
+            "commentId": 4537862143,
+            "lastCommentId": 4731309476,
+            "lastAuthor": "2SinceJuly",
+            "lastBody": "Confirmed the cross-scope deadlock and added the two-request regression with `docs` in both User and the primary Workspace. In the prepared repair, each REST request keeps its existing write boundary; an exact entry in the other writable scope permits progress, and the response identifies it in `remainingExclusions`. Matching globs and System/SystemDefaults policy still return 409 with scope attri"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63pMrw",
+            "path": "packages/cli/src/serve/routes/workspace-mcp-config.ts",
+            "head": "627d63e5cf9418e461db3a740edd3f58399dc11d",
+            "commentId": 4578261289,
+            "lastCommentId": 4731309820,
+            "lastAuthor": "2SinceJuly",
+            "lastBody": "Agreed: enumerating currently visible names cannot preserve a glob's coverage. The prepared repair removes inventory-based narrowing entirely. A covering `*` or `?` pattern remains intact even if the selected server is the only currently visible match; REST returns `mcp_excluded_by_pattern`, and the five in-session callers report the same policy refusal. Exact-name exclusions remain removable with"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c66A5tQ",
+            "path": "packages/cli/src/ui/opentui/dialog-data.ts",
+            "head": "627d63e5cf9418e461db3a740edd3f58399dc11d",
+            "commentId": 4643300033,
+            "lastCommentId": 4731310165,
+            "lastAuthor": "2SinceJuly",
+            "lastBody": "Reproduced the identical System/User-literal bypass with real Config state. The prepared repair retains startup `--disable-mcp-server` patterns separately, preserves them on every runtime exclusion replacement, and derives remaining policy from each live Config's own settings sources. Shared User-file updates propagate without copying or deleting another workspace's independent policy. Policy refu"
+          }
+        ]
+      },
+      {
+        "number": 16570,
+        "threadCount": 0,
+        "unresolved": []
+      },
+      {
+        "number": 16567,
+        "threadCount": 6,
+        "unresolved": []
+      },
+      {
+        "number": 16528,
+        "threadCount": 16,
+        "unresolved": [
+          {
+            "id": "PRRT_kwDOPB-92c63l3Ew",
+            "path": "packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx",
+            "head": "2c3e74a8abbdef45cd2f3500036685adc2b96302",
+            "commentId": 4576867862,
+            "lastCommentId": 4729405279,
+            "lastAuthor": "2SinceJuly",
+            "lastBody": "The review finding still applies on the current head. The daemon exposes `kind` and `canContinue`, which describe manual recovery. The core plan's `canAutoContinue` is set by a caller option and does not establish why this particular turn ended. I am keeping this open pending agreement on persisting an interruption cause and carrying that evidence through the daemon before the web client can conti"
+          }
+        ]
+      },
+      {
+        "number": 16525,
+        "threadCount": 12,
+        "unresolved": []
+      },
+      {
+        "number": 16522,
+        "threadCount": 4,
+        "unresolved": []
+      },
+      {
+        "number": 16477,
+        "threadCount": 8,
+        "unresolved": []
+      },
+      {
+        "number": 16472,
+        "threadCount": 11,
+        "unresolved": []
+      },
+      {
+        "number": 16461,
+        "threadCount": 2,
+        "unresolved": []
+      },
+      {
+        "number": 16438,
+        "threadCount": 16,
+        "unresolved": []
+      },
+      {
+        "number": 16420,
+        "threadCount": 2,
+        "unresolved": []
+      },
+      {
+        "number": 16367,
+        "threadCount": 14,
+        "unresolved": []
+      },
+      {
+        "number": 16185,
+        "threadCount": 21,
+        "unresolved": []
+      },
+      {
+        "number": 15851,
+        "threadCount": 15,
+        "unresolved": []
+      },
+      {
+        "number": 15837,
+        "threadCount": 14,
+        "unresolved": []
+      },
+      {
+        "number": 15643,
+        "threadCount": 16,
+        "unresolved": []
+      }
+    ]
+  },
+  "closedAudit": {
+    "originalUnresolvedAssigned": 52,
+    "resolvedObsoleteThisTask": 42,
+    "stillOpenDeferredUpstream": 2,
+    "mergedPRsDelegated": [
+      {
+        "number": 17048,
+        "threads": 2,
+        "owner": "root"
+      },
+      {
+        "number": 15836,
+        "threads": 5,
+        "owner": "other_reviews"
+      },
+      {
+        "number": 15701,
+        "threads": 1,
+        "owner": "root"
+      }
+    ],
+    "prs": [
+      {
+        "number": 16707,
+        "resolvedObsoleteThisTask": 6,
+        "closureComment": 6931719891,
+        "reason": "Author withdrew the unmerged implementation; review concerns apply to that abandoned diff, not an upstream repair.",
+        "closureUrl": "https://github.com/QwenLM/qwen-code/pull/16707#issuecomment-6931719891",
+        "finalThreadCount": 14,
+        "finalUnresolved": [],
+        "finalResolved": [
+          {
+            "id": "PRRT_kwDOPB-92c61JFki",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61JFkl",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61JFkr",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61JFky",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61nlcv",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61nldJ",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61nldd",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63DeAe",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63DeAu",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63avoO",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63fvYV",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63wqFc",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63wqFd",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c64F41N",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          }
+        ],
+        "note": "The finalResolved list includes earlier resolutions and is not a per-task action list."
+      },
+      {
+        "number": 15780,
+        "resolvedObsoleteThisTask": 8,
+        "closureComment": 6926958166,
+        "reason": "Author closed as superseded by merged PR #15794.",
+        "closureUrl": "https://github.com/QwenLM/qwen-code/pull/15780#issuecomment-6926958166",
+        "finalThreadCount": 21,
+        "finalUnresolved": [],
+        "finalResolved": [
+          {
+            "id": "PRRT_kwDOPB-92c6xPOGS",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOGl",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOGr",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOG0",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOG-",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOHC",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOHI",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOHQ",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOHW",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPOHf",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y4dyh",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y4dy0",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y4dy7",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y4dzA",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y_3Cy",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y_3C2",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y_3C7",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6y_3DO",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zCt6N",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zCt6P",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61BqCl",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          }
+        ],
+        "note": "The finalResolved list includes earlier resolutions and is not a per-task action list."
+      },
+      {
+        "number": 16277,
+        "resolvedObsoleteThisTask": 17,
+        "closureComment": 6926955262,
+        "reason": "Author closed as superseded by PR #16280.",
+        "closureUrl": "https://github.com/QwenLM/qwen-code/pull/16277#issuecomment-6926955262",
+        "finalThreadCount": 43,
+        "finalUnresolved": [],
+        "finalResolved": [
+          {
+            "id": "PRRT_kwDOPB-92c6zgs1j",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zgs10",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zgs15",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zgs1-",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zgs2F",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zgs2O",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6zgs2T",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60V57w",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60V57_",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60V58I",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60V58N",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60V58W",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzaH",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzaY",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzac",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzaj",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzar",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mza2",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzbA",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzbM",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzbU",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzbZ",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzbe",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60mzbk",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hIt",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hI8",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hI_",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hJM",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hJP",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hJW",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hJa",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c605hJf",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61DvQw",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61DvQy",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61DvQ1",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61DvQ3",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61DvQ6",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c61DvQ7",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63n0HZ",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63z375",
+            "resolved": true,
+            "resolvedBy": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c63z38F",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c64F6uF",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c64F6ug",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          }
+        ],
+        "note": "The finalResolved list includes earlier resolutions and is not a per-task action list."
+      },
+      {
+        "number": 15703,
+        "resolvedObsoleteThisTask": 9,
+        "closureComment": 6656142344,
+        "reason": "Author closed as superseded by PR #16262; the shared watcher design was abandoned.",
+        "closureUrl": "https://github.com/QwenLM/qwen-code/pull/15703#issuecomment-6656142344",
+        "finalThreadCount": 20,
+        "finalUnresolved": [],
+        "finalResolved": [
+          {
+            "id": "PRRT_kwDOPB-92c6xPnG1",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnG7",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHA",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHG",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHJ",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHO",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHR",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHU",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHY",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHn",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6xPnHt",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfDl",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfDt",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfDv",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfD3",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfD7",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfEA",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfEG",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfEJ",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c60AfEQ",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          }
+        ],
+        "note": "The finalResolved list includes earlier resolutions and is not a per-task action list."
+      },
+      {
+        "number": 15901,
+        "resolvedObsoleteThisTask": 2,
+        "closureComment": 6519658751,
+        "reason": "Archived-panel spacing superseded by merged #15897 and old-branch test suggestion obsolete. Two explicitly deferred upstream UI issues remain unresolved.",
+        "closureUrl": "https://github.com/QwenLM/qwen-code/pull/15901#issuecomment-6519658751",
+        "finalThreadCount": 4,
+        "finalUnresolved": [
+          {
+            "id": "PRRT_kwDOPB-92c6x46zq",
+            "path": "packages/web-shell/client/components/sidebar/StandaloneRecents.tsx",
+            "commentId": 4421613750,
+            "lastCommentId": 4421613750,
+            "lastAuthor": "qwen-code-review-bot"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6x46zt",
+            "path": "packages/web-shell/client/components/sidebar/StandaloneRecents.tsx",
+            "commentId": 4421613755,
+            "lastCommentId": 4421613755,
+            "lastAuthor": "qwen-code-review-bot"
+          }
+        ],
+        "finalResolved": [
+          {
+            "id": "PRRT_kwDOPB-92c6x46zW",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          },
+          {
+            "id": "PRRT_kwDOPB-92c6x46zz",
+            "resolved": true,
+            "resolvedBy": "2SinceJuly"
+          }
+        ],
+        "note": "The finalResolved list includes earlier resolutions and is not a per-task action list."
+      }
+    ]
+  },
+  "mcpRepair": {
+    "pr": 16574,
+    "originalHead": "627d63e5cf9418e461db3a740edd3f58399dc11d",
+    "originalBranchUnchanged": true,
+    "checkpointBranch": "fix/16574-review-checkpoint-20261129",
+    "codeCommit": "24988c511c7bcf625795d17b21aad32d2a59874b",
+    "codeTree": "3c31bf9f4fc0eccd00967ce6bd89a0ffdc4311cc",
+    "commitUrl": "https://github.com/2SinceJuly/qwen-code/commit/24988c511c7bcf625795d17b21aad32d2a59874b",
+    "readmeUrl": "https://github.com/2SinceJuly/qwen-code/blob/fix/16574-review-checkpoint-20261129/review-checkpoint/README.md",
+    "pendingPatch": "review-checkpoint/acp-agent-test.patch",
+    "pendingPatchExpectedBlob": "09a24781822c298e289c4b2c2eb21b1a51a1fdb8",
+    "threads": [
+      {
+        "thread": "PRRT_kwDOPB-92c61nCSt",
+        "reply": 4731309013,
+        "url": "https://github.com/QwenLM/qwen-code/pull/16574#discussion_r4731309013",
+        "resolved": false
+      },
+      {
+        "thread": "PRRT_kwDOPB-92c62KtDA",
+        "reply": 4731309476,
+        "url": "https://github.com/QwenLM/qwen-code/pull/16574#discussion_r4731309476",
+        "resolved": false
+      },
+      {
+        "thread": "PRRT_kwDOPB-92c63pMrw",
+        "reply": 4731309820,
+        "url": "https://github.com/QwenLM/qwen-code/pull/16574#discussion_r4731309820",
+        "resolved": false
+      },
+      {
+        "thread": "PRRT_kwDOPB-92c66A5tQ",
+        "reply": 4731310165,
+        "url": "https://github.com/QwenLM/qwen-code/pull/16574#discussion_r4731310165",
+        "resolved": false
+      }
+    ],
+    "changes": [
+      "Preserve all matching wildcard exclusions and report their owning scope across all six enable surfaces.",
+      "Only exact exclusions from writable settings can be removed; immutable System/SystemDefaults policy blocks enabling.",
+      "Retain startup --disable-mcp-server patterns separately through runtime replacements and hot reload.",
+      "Derive every live Config's remaining policy from its own settings and only propagate writes across truly shared settings files.",
+      "Preserve REST single-scope writes, report remaining exclusions, and allow sequential removal of duplicate exact names in User/Workspace.",
+      "Preserve the selected bundled extension owner even when its server is shadowed by a same-named user server."
+    ],
+    "validation": {
+      "independentInitialBaseline": "Two real LoadedSettings + Config tests failed behavior assertions.",
+      "completedBeforeFinalAdjustments": [
+        "Original 2 policy tests passed.",
+        "Policy + hot reload: 57 passed.",
+        "Existing dialog-data + workspace REST: 153 passed.",
+        "Cross-scope REST regression: 1 passed, 76 skipped.",
+        "ACP operator policy regression: 1 passed, 965 skipped.",
+        "Core MCP config subset: 49 passed, 1047 skipped.",
+        "Ink UI test subset: 2 passed.",
+        "Targeted ESLint and whitespace check passed."
+      ],
+      "independentReview": "Found a real cross-workspace policy-injection regression; a new test failed before the final per-config settings fix.",
+      "notCompleted": [
+        "Final 14-policy-test regression set after cross-workspace and extension-owner fixes; execution environment failed while it was running.",
+        "Final source/test formatting result was unavailable.",
+        "Full CLI TypeScript build was killed with exit 137; build/bundle/typecheck gate incomplete.",
+        "No complete validation of the reconstructed remote checkpoint; ACP test delta must first be applied."
+      ],
+      "status": "Not ready for acceptance. The four original review threads remain unresolved."
+    }
+  },
+  "otherOpenDispositions": [
+    {
+      "pr": 16528,
+      "thread": "PRRT_kwDOPB-92c63l3Ew",
+      "status": "Unresolved; existing author reply explicitly awaits durable interruption-cause and daemon contract agreement. No duplicate reply."
+    },
+    {
+      "pr": 16891,
+      "oldThread": "PRRT_kwDOPB-92c69Kq91",
+      "oldStatus": "Resolved by qwen-code-review-bot during this task, not by this agent.",
+      "newThread": "PRRT_kwDOPB-92c69M5HE",
+      "newStatus": "New request-schema bound mismatch detected on final scan; investigation in progress."
+    }
+  ],
+  "limitations": [
+    "Local execution environment became unavailable. Scratch audit files and logs cannot currently be accessed.",
+    "This report is preserved alongside the GitHub-backed checkpoint; local file paths are not presented as available artifacts.",
+    "42 obsolete resolutions are discussion cleanup for withdrawn/superseded changes, not 42 new upstream code fixes."
+  ]
+}
